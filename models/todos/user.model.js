@@ -15,7 +15,7 @@ const userSchema = new mongoose.Schema({
   },
   password: {
     type: text,
-    required: [true, 'Password is required'],
+    required: [true, "Password is required"]
   },
 });
 
@@ -23,7 +23,8 @@ userSchema.pre('save', async function () {
   if (!this.isModified('password')) {
     return;
   }
-  this.password = await bcrypt.hash(this.password, 10);
+  const salt=await bcrypt.genSalt()
+  this.password = await bcrypt.hash(this.password,salt);
 });
 
 export const user = mongoose.model('User', userSchema);
